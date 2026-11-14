@@ -13,6 +13,7 @@
 - `scripts/` — Markdownの抽出・PDF生成処理
 - `test/` — PDF掲載ルールのテスト
 - `docs/pdf.md` — PDF生成・検証・保守手順
+- `.claude/skills/export-resume-word/` — READMEから編集可能なWordを生成するスキル。Codex用の `.agents/skills/` からも参照する
 
 ## コンテンツ編集ガイドライン
 

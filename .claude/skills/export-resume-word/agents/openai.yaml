@@ -1,0 +1,4 @@
+interface:
+  display_name: "職務経歴書をWordに出力"
+  short_description: "READMEの職務経歴書を編集可能なWord形式に変換して確認する"
+  default_prompt: "$export-resume-word で、このリポジトリの職務経歴書をWordに書き出してください。"
