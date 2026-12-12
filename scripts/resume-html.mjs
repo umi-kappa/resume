@@ -25,6 +25,64 @@ function imageData(src) {
   return `data:image/${png ? 'png' : 'jpeg'};base64,${bytes.toString('base64')}`;
 }
 
+// Only the project title repeats when the full-width detail rows span pages.
+function formatProject($, list) {
+  const heading = list.prev('h3,h4');
+  const overview = list.next('p');
+  if (!heading.length || !overview.length) return;
+  const fields = new Map();
+  for (const li of list.children('li')) {
+    const label = $(li).children('strong').first();
+    if (!label.length || $(li).find('ul,ol,p').length) return;
+    fields.set(label.text().trim(), $(li));
+  }
+  const keys = ['期間', '役割', '担当範囲', '開発環境'];
+  if (list.children().length !== keys.length || !keys.every(key => fields.has(key))) return;
+
+  const table = $(`<table class="project">
+    <colgroup><col><col><col><col><col></colgroup>
+    <thead><tr><th colspan="5"></th></tr></thead>
+    <tbody><tr class="fields"></tr><tr class="overview"></tr></tbody>
+  </table>`);
+  const columns = [
+    ['期間', fields.get('期間')],
+    ['業務内容', overview],
+    ['担当フェーズ', fields.get('担当範囲')],
+    ['開発環境', fields.get('開発環境')],
+    ['メンバー／役割', fields.get('役割')],
+  ];
+  for (const [title, field] of columns) {
+    table.find('.fields').append($('<th></th>').text(title), '\n');
+    if (field.is('li')) field.children('strong').first().remove();
+    const cell = $('<td></td>').append(field.contents());
+    // Break only at delimiters in plain text. Preserve inline markup and links.
+    if (!cell.children().length) {
+      const text = cell.text().trim();
+      const lines = title === '期間' ? text.split(/(?=～|（)|(?<=～)/)
+        : ['担当フェーズ', '開発環境'].includes(title) ? text.split('、') : [text];
+      cell.empty();
+      lines.forEach((line, i) => {
+        if (i) cell.append('<br>');
+        cell.append($('<span></span>').text(line));
+      });
+    }
+    table.find('.overview').append(cell, '\n');
+  }
+  const boundary = heading.is('h3') ? 'h2,h3' : 'h2,h3,h4';
+  let cell;
+  for (const el of overview.nextUntil(boundary)) {
+    const block = $(el);
+    if (!cell || block.is('h4,h5,h6,p.lead-in')) {
+      cell = $('<td colspan="5"></td>');
+      table.children('tbody').append($('<tr class="details"></tr>').append(cell));
+    }
+    cell.append('\n', block, '\n');
+  }
+  table.children('thead').find('th').append(heading.addClass('project-title'), '\n');
+  list.replaceWith(table);
+  overview.remove();
+}
+
 // The configuration orders all level-two sections; it never selects a subset.
 export function renderResume(source, config) {
   const tokens = md.parse(source, {});
@@ -62,7 +120,7 @@ export function renderResume(source, config) {
   $('hr').remove();
   const updates = $('p').filter((_, el) => /^最終更新日：/.test($(el).text().trim()));
   if (updates.length !== 1) throw new Error('Expected one last-updated paragraph');
-  $('main').append(updates);
+  $('header h1').first().after('\n', updates);
   // Reject unsupported HTML; only images receive src/alt, never arbitrary resource attributes.
   const allowed = new Set('html head body main header section h1 h2 h3 h4 h5 h6 dl dt dd div p a strong em ul ol li table thead tbody tr th td br code pre blockquote s img'.split(' '));
   $('*').each((_, el) => {
@@ -119,12 +177,9 @@ export function renderResume(source, config) {
     if (columns === '技術|業務経験|レベル') $(el).addClass('skills');
     if (columns === '在籍期間|会社|主な案件・業務') $(el).addClass('companies');
   });
-  $('ul').each((_, el) => {
-    const list = $(el);
-    const items = list.children('li');
-    if (items.length && items.toArray().every(li => /^(期間|役割|担当範囲|開発環境)[：:]?$/.test($(li).children('strong').first().text().trim()))) {
-      list.addClass('project-metadata');
-    }
+  $('section > ul').each((_, el) => formatProject($, $(el)));
+  $('table.companies a[href^="#"]').each((_, a) => {
+    $($(a).attr('href')).addClass('company');
   });
   // Chromium may break after a standalone label despite break-after: avoid.
   // Keep only that label and its next paragraph together, never a whole project/list.

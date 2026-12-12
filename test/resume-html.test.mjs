@@ -20,7 +20,7 @@ test('real manuscript: configured order, header fields, exclusions and clickable
   assert.equal($('table.companies tbody tr').length, 5);
   assert.equal($('img').length, 2);
   assert.equal($('.image-row').length, 1);
-  assert.ok($('main > p:last-child').text().includes(updatedLine.slice(1, -1)));
+  assert.ok($('header h1 + p.last-updated').text().includes(updatedLine.slice(1, -1)));
   assert.ok($('img').toArray().every(el => $(el).attr('src').startsWith('data:image/jpeg;base64,')));
   for (const text of ['English version', 'Codexで自動翻訳', 'LinkedIn', 'X (Twitter)']) {
     assert.ok(!$.text().includes(text), text);
@@ -74,6 +74,14 @@ test('all manuscript text, links and image descriptions survive, except the Engl
   const original = load(new MarkdownIt({ html: true, breaks: true }).render(source));
   original('p').filter((_, el) => original(el).find('a[href="./README.en.md"]').length).remove();
   const rendered = load(renderResume(source, config).body);
+  // Compare the original fields after undoing display-only headers and line breaks.
+  rendered('table.project').each((_, el) => {
+    const table = rendered(el);
+    table.find('.fields').replaceWith('期間 役割 担当範囲 開発環境 ');
+    table.find('td:nth-child(3) br, td:nth-child(4) br').replaceWith('、');
+    table.before(' ');
+    table.after(' ');
+  });
   const textParts = $ => $('body').text().split(/\s+/).filter(Boolean).sort();
   assert.deepEqual(textParts(rendered), textParts(original));
   const links = $ => $('a:not([href^="#"])').map((_, el) => $(el).attr('href')).get().sort();
@@ -102,21 +110,56 @@ test('missing dates, unsafe or missing image references fail', () => {
   assert.equal($('img[onerror], img[srcset], img[style]').length, 0);
 });
 
-test('metadata lists and standalone labels connect to following content without wrapping sections', () => {
+test('project tables map every field and the opening paragraph to the correct column', () => {
   const $ = load(renderResume(source, config).body);
-  const expected = (source.match(/^- \*\*期間\*\*/gm) ?? []).length;
-  assert.ok(expected > 0);
-  assert.equal($('ul.project-metadata').length, expected);
-  $('.project-metadata').each((_, el) => {
-    assert.ok($(el).prev().is('h3,h4'));
-    assert.ok($(el).next().is('p'));
-    assert.deepEqual($(el).find('strong').map((_, e) => $(e).text()).get(),
-      ['期間', '役割', '担当範囲', '開発環境']);
+  const original = load(new MarkdownIt({ html: true }).render(source));
+  const lists = original('ul').filter((_, el) => original(el).find('strong').first().text() === '期間');
+  assert.ok(lists.length > 0);
+  assert.equal($('table.project').length, lists.length);
+  $('table.project').each((i, el) => {
+    const list = lists.eq(i);
+    const fields = list.children('li').map((_, li) => {
+      const item = original(li);
+      return item.text().slice(item.children('strong').first().text().length).trim();
+    }).get();
+    const table = $(el);
+    assert.equal(table.find('thead .project-title').text(), list.prev().text());
+    assert.deepEqual(table.find('.fields th').map((_, th) => $(th).text()).get(),
+      ['期間', '業務内容', '担当フェーズ', '開発環境', 'メンバー／役割']);
+    table.find('td:nth-child(3) br, td:nth-child(4) br').replaceWith('、');
+    assert.deepEqual(table.find('.overview td').map((_, td) => $(td).text().trim()).get(),
+      [fields[0], list.next().text(), fields[2], fields[3], fields[1]]);
   });
   assert.ok($('p.lead-in').toArray().some(el => $(el).text() === '担当業務'));
-  assert.equal($('section[class]').length, 0);
 });
 
+test('each project contains its full description, headings, lists, and images', () => {
+  const $ = load(renderResume(source, config).body);
+  const original = load(new MarkdownIt({ html: true }).render(source));
+  original('hr').remove();
+  original('p').filter((_, p) => original(p).text().startsWith('最終更新日：')).remove();
+  const lists = original('ul').filter((_, el) => original(el).find('strong').first().text() === '期間');
+  $('table.project').each((i, el) => {
+    const list = lists.eq(i);
+    const boundary = list.prev().is('h3') ? 'h2,h3' : 'h2,h3,h4';
+    const details = $(el).find('.details > td[colspan="5"]');
+    const compact = s => s.replace(/\s+/g, '');
+    assert.equal(compact(details.text()), compact(list.next().nextUntil(boundary).text()));
+    assert.ok(!$(el).next().length || $(el).next().is('table.project,h3'));
+  });
+  assert.equal($('.details .image-row img').length, 2);
+  assert.equal($('.details a').length, 4);
+});
+
+test('partial metadata remains intact and inline links survive project formatting', () => {
+  const extra = '### 案件A\n\n- **期間** 未定\n\n説明文\n\n' +
+    '### 案件B\n\n- **期間** 通年\n- **役割** 開発\n- **担当範囲** 実装\n- **開発環境** [参照](https://example.org/)\n\n概要文\n\n詳細文';
+  const $ = load(renderResume(source + '\n' + extra, config).body);
+  assert.equal($('h3').eq(-2).next('ul').text().trim(), '期間 未定');
+  const table = $('table.project').last();
+  assert.equal(table.find('a').attr('href'), 'https://example.org/');
+  assert.equal(table.find('.details p').text(), '詳細文');
+});
 
 test('Markdown image blocks preserve image data and remain grouped', () => {
   const changed = source.replace(/<img src="([^\"]+)" alt="([^\"]+)" width="400">/g, '![$2]($1)');
