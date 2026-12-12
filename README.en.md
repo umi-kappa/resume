@@ -70,7 +70,7 @@ I worked with designers, product managers and engineers to propose and implement
 | Sep 2012 – Aug 2014 | [CASE Inc. / Bunnyhop Inc. (now BH Inc.)](#case-inc--bunnyhop-inc-now-bh-inc) | Campaign sites and B2B web applications |
 | Oct 2010 – Aug 2012 | [SONICJAM Inc.](#sonicjam-inc) | Interactive Flash content |
 
-[Personal Projects](#personal-projects) · [Technical Writing](#technical-writing) · [Skill Levels](#skill-levels) · [About Me](#about-me)
+[Personal Projects](#personal-projects) · [Technical Writing](#technical-writing) · [About Me](#about-me)
 
 ### Globee, Inc.
 

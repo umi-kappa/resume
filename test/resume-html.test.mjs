@@ -85,7 +85,7 @@ test('internal links resolve to the right headings in either order', () => {
   for (const sections of ['source', [...names].reverse()]) {
     const $ = load(renderResume(source, { sections }).body);
     const links = $('a[href^="#"]');
-    assert.equal(links.length, 9);
+    assert.equal(links.length, 8);
     links.each((_, el) => assert.equal($($(el).attr('href')).text(), $(el).text()));
   }
   assert.throws(() => renderResume(source.replace('#自己pr)', '#missing)'), config), /Unknown heading link/);
