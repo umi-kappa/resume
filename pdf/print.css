@@ -35,11 +35,14 @@ th { background: #f1f3f5; font-weight: 700; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
 header { break-inside: avoid; }
-dl { margin: 0; }
-dl > div { display: flex; gap: var(--space-content); }
-dt { width: 18mm; flex-shrink: 0; color: #555; }
-dd { margin: 0; }
-dl > div:first-child dd { font-weight: 700; font-size: 12pt; }
+header strong { font-size: 12pt; }
+.skills, .companies { table-layout: fixed; overflow-wrap: anywhere; }
+.skills th:first-child { width: 23%; }
+.skills th:nth-child(2) { width: 19%; }
+.companies th:first-child { width: 29%; }
+.companies th:nth-child(2) { width: 30%; }
+.skills :is(th, td), .companies :is(th, td) { padding: 5pt 6pt; vertical-align: top; }
+thead { break-after: avoid; }
 .lead-in { margin-bottom: var(--space-related); break-after: avoid; }
 .trailing-info { break-before: avoid; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }

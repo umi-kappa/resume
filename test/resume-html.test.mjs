@@ -13,10 +13,11 @@ test('real manuscript: configured order, header fields, exclusions and clickable
   const { body } = renderResume(source, config);
   const $ = load(body);
   assert.deepEqual($('h2').map((_, el) => $(el).text()).get(), [
-    '自己PR・志向性', '技術スタック', '職歴・プロジェクト経験', '技術研鑽・個人開発',
-    '技術発信', '開発で大切にしていること', '今後取り組みたいこと', '希望する働き方',
+    '職務要約', '活かせる経験・知識・技術', 'スキルレベル', '職務経歴', '個人開発', '技術発信', '自己PR',
   ]);
-  assert.deepEqual($('dt').map((_, el) => $(el).text()).get(), ['名前', 'GitHub', 'Zenn', 'Qiita']);
+  assert.equal($('header strong').text(), '蔵下 雅之 / Masayuki Kurashita');
+  assert.equal($('table.skills tbody tr').length, 19);
+  assert.equal($('table.companies tbody tr').length, 5);
   assert.equal($('img').length, 2);
   assert.equal($('.image-row').length, 1);
   assert.ok($('main > p:last-child').text().includes(updatedLine.slice(1, -1)));
@@ -26,21 +27,30 @@ test('real manuscript: configured order, header fields, exclusions and clickable
   }
   assert.equal($('header a').length, 3);
   assert.equal($('a[href="https://github.com/umi-kappa/peak-rm"]').text(), 'PeakRM');
-  assert.ok($.text().includes('第3刷、累計3,600部'));
+  assert.ok($.text().includes('第3刷となり、累計3,600部'));
 });
 
-test('missing, duplicate and unregistered sections or duplicate fields fail visibly', () => {
-  assert.throws(() => renderResume(source.replace('## 自己PR・志向性', '## 改名'), config), /Missing section/);
-  assert.throws(() => renderResume(`${source}\n## 自己PR・志向性\n本文`, config), /Duplicate section/);
-  assert.throws(() => renderResume(source.replace('| Qiita |', '| GitHub |'), config), /Duplicate basic information/);
-  assert.throws(() => renderResume(`${source}\n## 新セクション\n本文`, config), /Unregistered section: 新セクション/);
-  assert.throws(() => renderResume(source, { ...config, excludedBasicInfoFields: ['未登録'] }), /Unknown excluded basic information/);
-  assert.throws(() => renderResume(source, { ...config, sections: [...config.sections, config.sections[0]] }), /Invalid config/);
+const names = [...source.matchAll(/^## (.+)$/gm)].map(match => match[1]);
+
+test('source order includes new sections and header text without a config edit', () => {
+  const changed = source.replace('## 職務要約', '補足文。\n\n## 新セクション\n\n本文\n\n## 改名');
+  const $ = load(renderResume(changed, config).body);
+  assert.ok($('header').text().includes('補足文。'));
+  assert.equal($('h2').first().text(), '新セクション');
+  assert.equal($('h2').eq(1).text(), '改名');
+});
+
+test('invalid structure and incomplete explicit orders fail visibly', () => {
+  assert.throws(() => renderResume('# Title', config), /Expected one document/);
+  assert.throws(() => renderResume(source + '\n## 職務要約\n本文', config), /Duplicate section/);
+  assert.throws(() => renderResume(source, { sections: [...names, '未登録'] }), /Missing section/);
+  assert.throws(() => renderResume(source, { sections: names.slice(1) }), /Unregistered section/);
+  assert.throws(() => renderResume(source, { sections: [...names, names[0]] }), /Invalid config/);
 });
 
 test('config controls order without rewriting selected prose', () => {
-  const $ = load(renderResume(source, { ...config, sections: [...config.sections].reverse() }).body);
-  assert.deepEqual($('h2').map((_, el) => $(el).text()).get(), [...config.sections].reverse());
+  const $ = load(renderResume(source, { ...config, sections: [...names].reverse() }).body);
+  assert.deepEqual($('h2').map((_, el) => $(el).text()).get(), [...names].reverse());
   const normal = load(renderResume(source, config).body);
   assert.deepEqual($('section').map((_, el) => $(el).text()).get().reverse(), normal('section').map((_, el) => normal(el).text()).get());
 });
@@ -48,7 +58,7 @@ test('config controls order without rewriting selected prose', () => {
 test('future long prose, nested lists, tables, and inline formatting survive selection', () => {
   const long = '文章の追加・修正に対応する検証です。'.repeat(300);
   const extra = `\n### 追加した見出し\n\n${long}\n\n- 親項目\n  - **子項目**と[参照](https://example.com/)\n\n| 列A | 列B |\n|---|---|\n| 値A | 値B |\n`;
-  const changed = source.replace('## 職歴・プロジェクト経験', `${extra}\n## 職歴・プロジェクト経験`);
+  const changed = source.replace('## 職務経歴', `${extra}\n## 職務経歴`);
   const $ = load(renderResume(changed, config).body);
   assert.ok($.text().includes(long));
   assert.ok($('li li strong').toArray().some(el => $(el).text() === '子項目'));
@@ -56,36 +66,33 @@ test('future long prose, nested lists, tables, and inline formatting survive sel
 });
 
 test('active HTML and local links cannot reach the PDF browser', () => {
-  assert.throws(() => renderResume(source.replace('## 職歴・プロジェクト経験', '<script>alert(1)</script>\n\n## 職歴・プロジェクト経験'), config), /Unsupported HTML/);
+  assert.throws(() => renderResume(source.replace('## 職務経歴', '<script>alert(1)</script>\n\n## 職務経歴'), config), /Unsupported HTML/);
   assert.throws(() => renderResume(source.replace('https://github.com/umi-kappa)', './local-file)'), config), /absolute HTTP/);
 });
 
-test('all manuscript text, links and image descriptions survive, except the English notice and excluded account rows', () => {
+test('all manuscript text, links and image descriptions survive, except the English notice', () => {
   const original = load(new MarkdownIt({ html: true, breaks: true }).render(source));
   original('p').filter((_, el) => original(el).find('a[href="./README.en.md"]').length).remove();
-  original('h2').filter((_, el) => original(el).text() === config.basicInfoSection).remove();
-  original('table').first().find('thead').remove();
-  original('table').first().find('tbody tr').filter((_, el) =>
-    ['LinkedIn', 'X (Twitter)'].includes(original(el).children('td').first().text())
-  ).remove();
   const rendered = load(renderResume(source, config).body);
   const textParts = $ => $('body').text().split(/\s+/).filter(Boolean).sort();
   assert.deepEqual(textParts(rendered), textParts(original));
-  const links = $ => $('a').map((_, el) => $(el).attr('href')).get().sort();
+  const links = $ => $('a:not([href^="#"])').map((_, el) => $(el).attr('href')).get().sort();
   assert.deepEqual(links(rendered), links(original));
   assert.deepEqual(rendered('img').map((_, el) => rendered(el).attr('alt')).get(), original('img').map((_, el) => original(el).attr('alt')).get());
 });
 
-test('new basic information fields and accompanying prose are automatically included', () => {
-  const changed = source.replace('| Qiita |', '| 新項目 | 新しい値 |\n| Qiita |').replace('## 自己PR・志向性', '基本情報の補足。\n\n## 自己PR・志向性');
-  const $ = load(renderResume(changed, config).body);
-  assert.ok($('dt').filter((_, el) => $(el).text() === '新項目').next('dd').text() === '新しい値');
-  assert.ok($('header').text().includes('基本情報の補足。'));
+test('internal links resolve to the right headings in either order', () => {
+  for (const sections of ['source', [...names].reverse()]) {
+    const $ = load(renderResume(source, { sections }).body);
+    const links = $('a[href^="#"]');
+    assert.equal(links.length, 9);
+    links.each((_, el) => assert.equal($($(el).attr('href')).text(), $(el).text()));
+  }
+  assert.throws(() => renderResume(source.replace('#自己pr)', '#missing)'), config), /Unknown heading link/);
 });
 
-test('missing dates, unhandled preamble and unsafe or missing image references fail', () => {
+test('missing dates, unsafe or missing image references fail', () => {
   assert.throws(() => renderResume(source.replace(updatedLine, ''), config), /last-updated/);
-  assert.throws(() => renderResume(source.replace('## 基本情報', '掲載すべき前書き\n\n## 基本情報'), config), /Unexpected content/);
   for (const src of ['https://example.com/a.jpg', 'file:///tmp/a.jpg', './images/../README.md', 'data:image/png;base64,AA==', './images/book-ja.svg']) {
     assert.throws(() => renderResume(source.replace('./images/book-ja.jpg', src), config), /Invalid local image/);
   }
@@ -97,18 +104,16 @@ test('missing dates, unhandled preamble and unsafe or missing image references f
 
 test('metadata lists and standalone labels connect to following content without wrapping sections', () => {
   const $ = load(renderResume(source, config).body);
-  const expected = (source.match(/^- \*\*期間：/gm) ?? []).length;
+  const expected = (source.match(/^- \*\*期間\*\*/gm) ?? []).length;
   assert.ok(expected > 0);
   assert.equal($('ul.project-metadata').length, expected);
   $('.project-metadata').each((_, el) => {
-    assert.ok($(el).prev().is('h4'));
-    assert.ok($(el).next().hasClass('label-content'));
-    assert.equal($(el).next().children().first().text(), '概要');
-    assert.ok($(el).next().children().first().hasClass('lead-in'));
+    assert.ok($(el).prev().is('h3,h4'));
+    assert.ok($(el).next().is('p'));
+    assert.deepEqual($(el).find('strong').map((_, e) => $(e).text()).get(),
+      ['期間', '役割', '担当範囲', '開発環境']);
   });
-  for (const label of ['概要', '課題と取り組み', '成果']) {
-    $('p').filter((_, el) => $(el).text() === label).each((_, el) => assert.ok($(el).hasClass('lead-in')));
-  }
+  assert.ok($('p.lead-in').toArray().some(el => $(el).text() === '担当業務'));
   assert.equal($('section[class]').length, 0);
 });
 

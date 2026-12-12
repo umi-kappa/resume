@@ -119,7 +119,11 @@ console.log(JSON.stringify(renderResume(readFileSync(root + '/README.md', 'utf8'
                 inline(child, p, bold or tag == 'strong', italic or tag == 'em', strike or tag == 's')
             elif tag == 'a':
                 link = OxmlElement('w:hyperlink')
-                link.set(qn('r:id'), p.part.relate_to(child.get('href'), RT.HYPERLINK, is_external=True))
+                href = child.get('href')
+                if href.startswith('#'):
+                    link.set(qn('w:anchor'), href[1:])
+                else:
+                    link.set(qn('r:id'), p.part.relate_to(href, RT.HYPERLINK, is_external=True))
                 start = len(p._p)
                 inline(child, p, bold, italic, strike)
                 for run in list(p._p)[start:]:
@@ -164,7 +168,15 @@ console.log(JSON.stringify(renderResume(readFileSync(root + '/README.md', 'utf8'
             elif tag in ('p', 'dd', 'pre') or re.fullmatch(r'h[1-6]', tag):
                 style = ('Title' if tag == 'h1' else f'Heading {int(tag[1]) - 1}') if tag.startswith('h') else None
                 p = doc.add_paragraph(style=style)
+                anchor = child.get('id')
+                if anchor:
+                    bookmark_id = int(anchor.removeprefix('heading'))
+                    p._p.append(element('bookmarkStart', id=bookmark_id, name=anchor))
                 inline(child, p)
+                if anchor:
+                    p._p.append(element('bookmarkEnd', id=bookmark_id))
+                if child.get('class') == 'before-images':
+                    p.paragraph_format.keep_with_next = True
                 if child.get('class') == 'lead-in':
                     p.paragraph_format.keep_with_next = True
                 if tag == 'p' and len(child) == 1 and child[0].tag == 'strong' and ''.join(child.itertext()).strip() == ''.join(child[0].itertext()).strip():
@@ -222,16 +234,28 @@ console.log(JSON.stringify(renderResume(readFileSync(root + '/README.md', 'utf8'
                 table.autofit = False
                 table.style = 'Table Grid'
                 widths = [52, 122] if count == 2 else [174 / count] * count
+                if child.get('class') == 'skills':
+                    widths = [40, 33, 101]
+                elif child.get('class') == 'companies':
+                    widths = [55, 51, 68]
                 for col, width in zip(table.columns, widths):
                     col.width = Mm(width)
                 for row in rows:
                     if len(row) != count:
                         raise ValueError('Inconsistent table columns')
-                    cells = table.add_row().cells
+                    current = table.add_row()
+                    current._tr.get_or_add_trPr().append(element('cantSplit'))
+                    cells = current.cells
                     for cell, source, width in zip(cells, row, widths):
                         cell.width = Mm(width)
                         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-                        inline(source, cell.paragraphs[0], bold=source.tag == 'th')
+                        paragraph = cell.paragraphs[0]
+                        paragraph.paragraph_format.space_after = Pt(0)
+                        paragraph.paragraph_format.line_spacing = 1.15
+                        paragraph.paragraph_format.keep_with_next = source.tag == 'th'
+                        inline(source, paragraph, bold=source.tag == 'th')
+                        for run in paragraph.runs:
+                            run.font.size = Pt(9)
                         props = cell._tc.get_or_add_tcPr()
                         margins = element('tcMar')
                         for side in ('top', 'left', 'bottom', 'right'):
@@ -260,8 +284,15 @@ console.log(JSON.stringify(renderResume(readFileSync(root + '/README.md', 'utf8'
     actual = ''.join(t.text or '' for t in text_nodes)
     if normalize(actual) != normalize(expected):
         raise ValueError('Text preservation check failed')
-    links = Counter(r.target_ref for r in doc.part.rels.values() if r.reltype == RT.HYPERLINK)
-    if set(links) != {a.get('href') for a in root.iter('a')}:
+    links = Counter()
+    bookmarks = {b.get(qn('w:name')) for b in doc.element.body.xpath('.//w:bookmarkStart')}
+    for link in doc.element.body.xpath('.//w:hyperlink'):
+        anchor = link.get(qn('w:anchor'))
+        if anchor and anchor not in bookmarks:
+            raise ValueError(f'Missing bookmark: {anchor}')
+        href = '#' + anchor if anchor else doc.part.rels[link.get(qn('r:id'))].target_ref
+        links[href] += 1
+    if links != Counter(a.get('href') for a in root.iter('a')):
         raise ValueError('Hyperlink preservation check failed')
     if len(doc.inline_shapes) != len(list(root.iter('img'))):
         raise ValueError('Image preservation check failed')

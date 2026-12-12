@@ -27,13 +27,10 @@ function imageData(src) {
 
 // The configuration orders all level-two sections; it never selects a subset.
 export function renderResume(source, config) {
-  if (!Array.isArray(config.sections) || !config.sections.length ||
-      new Set(config.sections).size !== config.sections.length ||
-      config.sections.includes(config.basicInfoSection)) throw new Error('Invalid config: sections');
   const tokens = md.parse(source, {});
   const sections = new Map();
   const headings = tokens.flatMap((t, i) => t.type === 'heading_open' && ['h1', 'h2'].includes(t.tag) ? [i] : []);
-  if (headings[0] !== 0 || tokens[0].tag !== 'h1' || headings.slice(1).some(i => tokens[i].tag === 'h1')) {
+  if (headings.length < 2 || headings[0] !== 0 || tokens[0].tag !== 'h1' || headings.slice(1).some(i => tokens[i].tag === 'h1')) {
     throw new Error('Expected one document title followed by level-two sections');
   }
   for (let n = 1; n < headings.length; n++) {
@@ -47,43 +44,21 @@ export function renderResume(source, config) {
     if (!sections.has(name)) throw new Error(`Missing section: ${name}`);
     return render(sections.get(name));
   };
-  for (const name of [config.basicInfoSection, ...config.sections]) section(name);
+  const order = config.sections === 'source' ? [...sections.keys()] : config.sections;
+  if (!Array.isArray(order) || !order.length || new Set(order).size !== order.length) {
+    throw new Error('Invalid config: sections');
+  }
   for (const name of sections.keys()) {
-    if (name !== config.basicInfoSection && !config.sections.includes(name)) {
+    if (!order.includes(name)) {
       throw new Error(`Unregistered section: ${name}; update pdf/config.json`);
     }
   }
-  const preamble = load(render(tokens.slice(3, headings[1])));
-  preamble('p').filter((_, el) => {
-    const p = preamble(el);
+  const $ = load(`<main><header>${render(tokens.slice(0, headings[1]))}</header>${order.map(name => `<section>${section(name)}</section>`).join('')}</main>`);
+  $('header > p').filter((_, el) => {
+    const p = $(el);
     return p.find('a').length === 1 && p.find('a').attr('href') === './README.en.md' &&
       /^English version\s*(?:\(.*で自動翻訳\))?$/.test(p.text().trim());
   }).remove();
-  preamble('hr').remove();
-  if (preamble('body').html().trim()) throw new Error('Unexpected content before basic information; review PDF handling');
-
-  const info = load(section(config.basicInfoSection));
-  info('h2, hr').remove();
-  if (info('table').length !== 1) throw new Error('Expected one basic information table');
-  const excludedFields = config.excludedBasicInfoFields ?? [];
-  if (!Array.isArray(excludedFields) || excludedFields.some(name => typeof name !== 'string') ||
-      new Set(excludedFields).size !== excludedFields.length) throw new Error('Invalid config: excludedBasicInfoFields');
-  const fields = new Set();
-  const header = info('tbody tr').map((_, row) => {
-    const cells = info(row).children('td');
-    const name = cells.eq(0).text().trim();
-    if (cells.length !== 2 || !name) throw new Error('Invalid basic information row');
-    if (fields.has(name)) throw new Error(`Duplicate basic information: ${name}`);
-    fields.add(name);
-    if (excludedFields.includes(name)) return '';
-    return `<div><dt>${cells.eq(0).html()}</dt>\n<dd>${cells.eq(1).html()}</dd></div>\n`;
-  }).get().join('');
-  for (const name of excludedFields) {
-    if (!fields.has(name)) throw new Error(`Unknown excluded basic information: ${name}`);
-  }
-  if (!fields.size) throw new Error('Missing basic information');
-  info('table').replaceWith(`<dl>${header}</dl>`);
-  const $ = load(`<main><header>${render(tokens.slice(0, 3))}${info('body').html()}</header>${config.sections.map(name => `<section>${section(name)}</section>`).join('')}</main>`);
   $('hr').remove();
   const updates = $('p').filter((_, el) => /^最終更新日：/.test($(el).text().trim()));
   if (updates.length !== 1) throw new Error('Expected one last-updated paragraph');
@@ -97,8 +72,23 @@ export function renderResume(source, config) {
       if (!attrs.includes(attribute)) $(el).removeAttr(attribute);
     }
   });
+  // Resolve README fragments against headings only. Use ASCII IDs in both export formats.
+  const targets = new Map();
+  $('h1,h2,h3,h4,h5,h6').each((i, el) => {
+    const slug = $(el).text().trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, '').replaceAll(' ', '-');
+    let key = slug;
+    for (let n = 1; targets.has(key); n++) key = slug + '-' + n;
+    targets.set(key, { el, id: 'heading' + i });
+  });
   $('a').each((_, el) => {
     const href = $(el).attr('href');
+    if (href?.startsWith('#')) {
+      const target = targets.get(decodeURIComponent(href.slice(1)));
+      if (!target || href === '#') throw new Error(`Unknown heading link: ${href}`);
+      $(target.el).attr('id', target.id);
+      $(el).attr('href', '#' + target.id);
+      return;
+    }
     if (!href || !/^https?:\/\//i.test(href)) throw new Error(`Use an absolute HTTP(S) link: ${href}`);
   });
   $('img').each((_, el) => $(el).attr('src', imageData($(el).attr('src'))));
@@ -124,10 +114,15 @@ export function renderResume(source, config) {
       p.addClass('trailing-info');
     }
   });
+  $('table').each((_, el) => {
+    const columns = $(el).find('thead th').map((_, th) => $(th).text()).get().join('|');
+    if (columns === '技術|業務経験|レベル') $(el).addClass('skills');
+    if (columns === '在籍期間|会社|主な案件・業務') $(el).addClass('companies');
+  });
   $('ul').each((_, el) => {
     const list = $(el);
     const items = list.children('li');
-    if (items.length && items.toArray().every(li => /^(期間|役割)[：:]$/.test($(li).children('strong').first().text().trim()))) {
+    if (items.length && items.toArray().every(li => /^(期間|役割|担当範囲|開発環境)[：:]?$/.test($(li).children('strong').first().text().trim()))) {
       list.addClass('project-metadata');
     }
   });

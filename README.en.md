@@ -1,393 +1,591 @@
 # Resume
 
-[日本語版](./README.md)
+[日本語版](./README.md) *(日本語版からCodexで自動翻訳)*
 
-## Basic Information
+**Masayuki Kurashita**
 
-| Item | Details |
-|---|---|
-| Name | Masayuki Kurashita |
-| GitHub | [@umi-kappa](https://github.com/umi-kappa) |
-| LinkedIn | [umi-kappa](https://www.linkedin.com/in/umi-kappa/) |
-| X (Twitter) | [@umi_kappa](https://x.com/umi_kappa) |
-| Zenn | [umi_kappa](https://zenn.dev/umi_kappa) |
-| Qiita | [umi_kappa](https://qiita.com/umi_kappa) |
+[GitHub](https://github.com/umi-kappa) · [Zenn](https://zenn.dev/umi_kappa) · [Qiita](https://qiita.com/umi_kappa)
 
----
+## Professional Summary
 
-## Summary & Strengths
+After graduating from vocational school, I joined SONICJAM Inc. in April 2011 and learned the fundamentals of interactive design with Flash and ActionScript. At CASE Inc., Bunnyhop Inc. and ICS Inc., I built websites, B2B web applications and game frontends, wrote technical articles and published a book. In October 2017, I joined aptpod, Inc., where I evaluated technologies and designed and built interfaces for in-vehicle devices and remote control systems using React and TypeScript. Since March 2021, I have led the web team of 2–4 at Globee, Inc. for abceed, an AI-powered English learning service. I work across requirements, design, implementation and technology selection. I improve the UI with Vue.js and TypeScript, coordinate specifications with product managers, designers and engineers across disciplines, and use AI to streamline development.
 
-I have 16 years of development experience, primarily in web frontend development. My strengths lie in working across requirements and UX discussions, UI design, and implementation. Whether users can use a product without instructions is one of the criteria that guide my approach to usability.
+## Experience and Strengths
 
-From selecting video player libraries to developing a custom joystick UI from scratch, I have chosen technologies based on both user experience and technical feasibility, and turned those choices into working products.
+### Frontend engineering from requirements through automated testing
 
-Currently, as the Web Team Lead for "abceed," an AI-powered English learning service, I remain hands-on in development while also handling hiring, technology selection, requirements coordination, and project delivery.
+In 16 years of web development, I have designed and built reliable applications with TypeScript, Vue.js and React. My guiding principle is that people should be able to use an interface without instructions. I selected a video player that protects copyrighted content while letting learners replay phrases instantly, and built an intuitive joystick from scratch. I also introduced visual regression testing with Storybook and Chromatic to improve UI quality and speed up development.
 
-I use AI in development and reviews to improve productivity across the development process. I also work on automating routine tasks and building reusable workflows for the team.
+### Leading teams and improving development with AI
 
----
+As web team lead for an AI-powered English learning service, I manage requirements, hiring and delivery. As development volume grew, I gradually delegated specification writing and reviews so team members could steer their own projects. I introduced shared Claude Code workflows for design, testing, reviews and routine tasks to improve productivity and reduce reliance on individual expertise.
 
-## What I Value in Development
+### Working with colleagues and external partners on usability
 
-### Pursuing UIs That Need No Instructions
+I worked with designers, product managers and engineers to propose and implement UI changes that reduced navigation and API calls. I built prototypes to help external partners, including film studios, assess how licensing requirements would affect the learning experience. I also documented edge cases such as page reloads and introduced AI reviews to catch gaps early, prevent rework and make the UI intuitive.
 
-Since my days working with Flash, I have cared about creating UIs that people can use without having to think about the controls themselves. Even with a single button, I want to create something pleasant that people naturally want to interact with, rather than using flashy animations to draw attention and get them to click. I believe these small moments of ease add up to a UI that needs no instructions.
-
-Rather than simply implementing the specifications and designs in front of me, I continually ask whether users might get lost or find something difficult to use. When I notice a problem, I bring a proposed improvement to the product manager and designer, and work with them to keep making the UI easier to use without instructions.
-
-### Try It First. If It Fails, Try Another Way
-
-When adopting new technology or unsure whether an approach is feasible, I take a "try it first" mindset and build a prototype to test it. Even if it fails, there is value in learning that a particular approach does not work. I can try another way next. This is how I have approached technology selection and feasibility decisions.
-
-I share what I have learned and how I reached my decisions within the team and through technical articles, hoping to help others facing the same uncertainties.
-
-### Creating an Environment That Makes Development Easier for the Team
-
-I have worked across the development process, from clarifying requirements and creating and assigning tasks to reviews and verification before QA. As AI adoption increases the volume of development, I have been handing over responsibilities to team members, discussing specifications with them, and helping resolve obstacles to progress. Alongside my own development work, I value helping team members make their own decisions and move development forward.
-
----
-
-## What I Want to Work on Next
-
-### Building What Users Truly Need and Continually Improving It
-
-I want to be involved from the stage of deciding what to build and why. By imagining how people will actually use a product, I want to make it easy and pleasant to use. After release, I want to keep improving it based on usage and feedback.
-
-### Using AI to Make More Time to Focus on the Product
-
-I want to use AI throughout requirements discussions, design, implementation, and reviews so engineers have more time to focus on products and users. Alongside individual use, I want to build ways for the team to use AI effectively.
-
-### Building on My Expertise and Expanding into Areas the Product Needs
-
-With frontend development as my core area of expertise, I want to actively contribute to other areas needed to build the product, including backend development and management. While staying hands-on in development, I also want to help solve technical challenges and create an environment that makes development easier for the team.
-
----
-
-## Preferred Working Arrangements
-
-I want to stay committed to my work while also valuing time with my family. I am looking for flexible working arrangements that allow me to balance work and family and continue delivering results over the long term.
-
----
-
-## Tech Stack
-
-Experience as of October 2026
+## Skill Levels
 
 ### Languages
 
-| Technology | Professional Experience |
-|---|---|
-| TypeScript | Approx. 9 years of professional experience |
-| JavaScript | Approx. 14 years of professional experience |
-| HTML / CSS | Approx. 14 years of professional experience |
+| Technology | Professional experience | Proficiency |
+|---|---|---|
+| TypeScript | Approx. 9 years | Can tailor code reviews to individual team members. |
+| JavaScript | Approx. 14 years | Can tailor code reviews to individual team members. |
+| HTML / CSS | Approx. 14 years | Can tailor code reviews to individual team members. |
+| ActionScript 3.0 | Approx. 3 years | Can tailor code reviews to individual team members. |
 
-### Frameworks
+### Frameworks and Libraries
 
-| Technology | Professional Experience |
-|---|---|
-| Vue.js | Approx. 5 years of professional experience |
-| React | Approx. 3 years of professional experience |
+| Technology | Professional experience | Proficiency |
+|---|---|---|
+| Vue.js | Approx. 5 years | Can tailor code reviews to individual team members. |
+| React | Approx. 3 years | Ready to contribute immediately on production projects. |
+| Nuxt | Approx. 1 year | Ready to contribute immediately on production projects. |
+| Vuex / Pinia | Approx. 5 years | Can tailor code reviews to individual team members. |
+| Redux | Approx. 3 years | Ready to contribute immediately on production projects. |
+| Vitest | Approx. 2 years | Ready to contribute immediately on production projects. |
+| Storybook | Approx. 9 years | Can tailor code reviews to individual team members. |
 
-### Libraries & Development Tools
+### Development Tools and Cloud
 
-| Category | Technologies |
-|---|---|
-| State Management | Vuex, Pinia, Redux |
-| Build & Development Tools | Vite, webpack |
-| Testing & Quality | Vitest, Storybook, Chromatic, GitHub Actions |
-| AI-Assisted Development | Claude Code |
+| Technology | Professional experience | Proficiency |
+|---|---|---|
+| Claude Code | Approx. 1 year | Set up team workflows for design, implementation, testing and code review, define project rules and automate routine work with Skills. |
+| CodeRabbit | Approx. 1 year 6 months | Configure automated AI code reviews and refine review rules to match project coding standards. |
+| GitHub Actions | Approx. 4 years | Automate linting, builds and deployments, integrate the GitHub API and maintain project-specific workflows. |
+| Chromatic | Approx. 1 year 6 months | Set up visual regression testing with Storybook and automate test runs through GitHub Actions. |
+| Vite | Approx. 2 years | Configure development and build environments, customize builds and extend them with custom plugins. |
+| webpack | Approx. 9 years | Build and improve environments with loaders and plugins, manage per-environment settings and caching, and migrate across major versions. |
+| Vercel | Approx. 1 year | Set up and operate GitHub deployments and manage build settings and environment variables for development, staging and production. |
+| Git | Approx. 14 years | Define branching strategies and team conventions to suit development and release workflows. |
 
----
+## Work Experience
 
-## Work Experience & Projects
+| Dates | Company | Selected work |
+|---|---|---|
+| Mar 2021 – Present | [Globee, Inc.](#globee-inc) | abceed, web team leadership, corporate website |
+| Oct 2017 – Feb 2021 | [aptpod, Inc.](#aptpod-inc) | Construction site detection, vehicle remote control, Terminal Config, driver training |
+| Sep 2014 – Sep 2017 | [ICS Inc.](#ics-inc) | 逆転の書, book publication, lottery campaign, ICS MEDIA, パズ億 |
+| Sep 2012 – Aug 2014 | [CASE Inc. / Bunnyhop Inc. (now BH Inc.)](#case-inc--bunnyhop-inc-now-bh-inc) | Campaign sites and B2B web applications |
+| Oct 2010 – Aug 2012 | [SONICJAM Inc.](#sonicjam-inc) | Interactive Flash content |
 
-### Globee, Inc. (Mar 2021 – Present)
+[Personal Projects](#personal-projects) · [Technical Writing](#technical-writing) · [Skill Levels](#skill-levels) · [About Me](#about-me)
 
-**Position:** Lead Frontend Engineer / Team Lead
+### Globee, Inc.
 
-#### Web Frontend Development for "abceed" — AI-Powered English Learning Service
+#### Web frontend for abceed, an AI-powered English learning service
 
-- **Period:** Mar 2021 – Present
-- **Role:** Frontend Lead
+- **Dates** Mar 2021 – Present
+- **Role** Lead Frontend Engineer (team of 2–4)
+- **Scope** requirements definition, technology selection, estimation, high-level design, detailed design, implementation, testing, release, operations and maintenance
+- **Technologies** TypeScript, Vue.js (v2, v3), Vuex, Pinia, Sass (SCSS), Panda CSS, webpack, Vite, Vitest, Storybook, Chromatic, GitHub Actions, Shaka Player
 
-**Overview**
+I lead frontend development for abceed on the web. I design and build learner-facing features and admin screens, select technologies and work with product managers and designers to refine specifications and improve the user experience.
 
-Lead web frontend development for the AI-powered English learning service "abceed." Responsibilities include designing and implementing user-facing features and admin interfaces, clarifying requirements and improving UI/UX in collaboration with product managers and designers, and selecting technologies.
+Individuals use the web app to study English, companies use it for employee training, and schools use it for TOEIC and EIKEN preparation. It supports Chromebooks in classrooms and large desktop screens, welcomes users arriving from social media and other services, and offers web-exclusive features.
 
-The web version I work on is used for individual English study, corporate training, and TOEIC and Eiken preparation in schools. It supports learning on school Chromebooks and larger PC screens. It also provides access from social media and other services, as well as web-only features.
+**Responsibilities**
 
-**Challenges & Initiatives**
+- **Requirements and specifications** — Led UI and specification decisions for web-specific behavior, including state on reload, navigation guards and focus loss, with product managers and designers.
+- **Design and technology selection** — Designed the frontend for learner and admin screens and evaluated libraries against the needs of learners.
+- **Implementation and quality** — Led feature development and enhancements in TypeScript and Vue.js. Reviewed design and behavior across the product, including areas outside my own assignments.
 
-##### Requirements & UI Design for the Web
+##### Fewer screen transitions and API calls in free-form AI conversation practice
 
-For many shared features, specifications and designs were considered first for the more widely used iOS / Android apps, with the web version designed afterward. Web-only features were considered for the web from the outset. The web team had the same headcount as each app team while also developing admin interfaces, leaving limited staffing for its scope.
+A separate scenario details page would have added navigation and required extra logic to restore data on reload. I proposed using the available desktop width to show details in a modal over the list. The designer agreed, and learners can now inspect and change scenarios in fewer steps without leaving the page. Reusing the list data also eliminated a planned API call.
 
-- Reviewed designs before implementation to avoid rework. Identified web-specific use cases, including state management on reload, navigation guards, and handling the browser losing focus, and worked with product managers and designers to define specifications and UI behavior
-- Proactively reviewed designs and post-implementation behavior in projects outside my direct responsibilities, and provided feedback on responsive layouts, layouts in exceptional states, and use cases not explicitly covered by specifications
+##### Protecting licensed films and TV shows while enabling smooth phrase replay
 
-##### UI Improvements for the Free-Talk Feature in AI English Conversation (Released in Summer 2026)
+Film studios required DRM, and learners needed to jump back to a phrase and hear it again immediately. To get early feedback and studio approval, I reused existing HLS assets to prototype the learning controls with hls.js. I chose Video.js for DRM support in production, but repeated quick seeks backward during playback sometimes stopped the video. After testing alternatives, I switched to Shaka Player. This eliminated 100% of those playback failures (0% incidence) while preserving copyright protection and smooth replay.
 
-- The proposed design showed scenario details on a separate screen, requiring users to return to the list each time they wanted to choose a different scenario. To reduce this effort, proposed showing the details in a modal on the list screen
-- A PC screen provided enough space to show the details in a modal, while a separate screen required consideration of display behavior and data retrieval on reload. Shared these points with the designer, and the proposal was adopted
-- Users could review details and change their selection without leaving the list, reducing screen transitions. Reusing data already fetched for the list also eliminated the additional API request that had been planned
+I documented the process in [How Our Video Library Choices Evolved for Films and TV Shows on abceed Web](https://qiita.com/umi_kappa/items/f91eb2ed1ea3e0594992).
 
-##### Video Player Development for Movie- and Drama-Based English Learning (Released in Spring 2023)
+##### One-click social sharing with dynamic Open Graph previews
 
-- Needed to meet film companies' licensing requirements for DRM copyright protection while allowing learners to move to lines of dialogue and listen to them again smoothly
-- Built a prototype with hls.js to reuse existing HLS assets and validate UI/UX suited to learning early in development. Also used it to demonstrate the learning experience to representatives from film companies
-- Adopted Video.js for DRM support in the production implementation, but playback stopped when starting partway through a video and rapidly stepping backward through phrases beyond that starting point. Investigation did not resolve the issue, so prioritized the learning experience of smoothly replaying dialogue and reconsidered the library choice
-- Investigated open-source and commercial DRM-capable libraries and tested Shaka Player, which offered extensive DRM examples. Confirmed that playback resumed promptly even with the operations that caused problems in Video.js, then adopted it to resolve the playback freezes. Achieved both copyright protection and smooth phrase playback
-- For details, see [Evolution of Video Libraries Used in abceed Web's Movie/Drama Feature Development](https://qiita.com/umi_kappa/items/f91eb2ed1ea3e0594992)
+Learners had to attach a browser-generated image to a social post manually. I proposed sharing a URL instead. Each page generates a dynamic Open Graph preview of the learner’s results and links viewers back to abceed. I researched preview behavior, agreed on data formats with the server team and led implementation of the HTML template and client-side sharing controls. After launch, the share button opened the social posting screen with the URL filled in, reducing 4 steps to 1 click and eliminating manual attachments.
 
-##### Improving Social Sharing
+#### Web frontend team leadership and process improvement
 
-- The learning-progress sharing feature required users to manually attach a browser-generated image to a social media post. Had recognized this extra step as a usability issue since implementing the feature
-- When the feature was revisited, proposed to the CTO, who also served as product manager, an approach that passes a shared page URL to the social platform. This involved generating a shared page with OGP metadata reflecting the learning results. Also proposed adding a link to abceed on the shared page so people viewing the post could visit the service
-- Investigated OGP behavior in advance and implemented the shared page's HTML template and the client-side sharing interaction. The server team considered the server-side implementation. Developed the feature in consultation with that team on details such as the data format passed to the template
-- Released the feature so the share button in abceed opens a social media post composer with the shared URL already filled in. Removed the need to attach an image manually, reducing the effort required to share learning results
+- **Dates** Mar 2021 – Present
+- **Role** Team Lead (team of 2–4)
+- **Scope** requirements definition, specification review, design, implementation
+- **Technologies** Claude Code, Storybook, Chromatic, Notion
 
-**Tech Stack:** TypeScript, Vue.js, Vuex, Pinia, Vite, webpack, Vitest, Storybook, Chromatic, GitHub Actions, Shaka Player
+I have helped run the web frontend team since its early days, leading delivery, recruiting and setting up development and review tools while continuing to write code.
 
----
+The web team started with 2 people including me, grew to a peak of 4 and currently has 3 members. An additional contractor joined for part of the time when we had 2 team members.
 
-#### Web Frontend Team Leadership & Development Process Improvement
+I coordinate delivery with iOS, Android and server engineers, designers, product managers and QA.
 
-- **Period:** Mar 2021 – Present
-- **Role:** Team Lead
+**Responsibilities**
 
-**Overview**
+- **Delivery and requirements** — Led requirements analysis, specification reviews, UI/UX discussions, URL design and technical research for the web in collaboration with other disciplines.
+- **Engineering and team management** — Created issues, assigned tasks, reviewed code and checked features before QA. As I delegated responsibilities, I shifted toward tracking progress, resolving blockers, advising on existing behavior and design, and coordinating with stakeholders.
+- **Development tools and processes** — Set up and maintained Storybook and Chromatic for UI verification. Introduced Claude Code for design, implementation and reviews, and shared reusable Skills in the repository for ongoing team improvements.
+- **Hiring** — Conducted technical interviews for senior frontend engineers, designed and maintained coding assessments for AI-assisted development and supported onboarding.
 
-Responsible for project delivery, hiring, and establishing development and review environments since the web frontend team's early stages. Lead development across the team while remaining hands-on.
+##### Delegating delivery while staying hands-on
 
-The web team had 2 members, including myself, when I joined. It later grew to a maximum of 4 and currently has 3. 1 additional contractor participated during the period when the team had 2 members. Projects involve collaboration with iOS, Android, and server engineers, designers, product managers, QA, and other colleagues.
+AI-assisted development increased the number of projects and reviews. To prevent delays, I gradually handed ownership of each project, from specifications through review, to team members. I advise on design and coordinate with stakeholders, giving engineers more autonomy and preserving time for my own development work.
 
-**Challenges & Initiatives**
+##### Cutting lead time by about 3 days with an AI-assisted checklist
 
-##### Project Delivery & Delegation
+When mobile apps shipped first, unresolved web behavior around reloads, direct links, hover states and responsive layouts delayed implementation. I proposed a web checklist to the CTO, documented it in Notion and introduced AI checks early in planning. More complete specifications and designs reduced rework and cut the time before implementation by about 3 days.
 
-- In the team's early stages, handled a broad range of project activities: clarifying requirements and specifications, researching technologies, considering UI/UX, designing URL structures, creating issues, assigning tasks, reviewing PRs, and verifying implementations before QA
-- As AI adoption increased, the company sought to pursue more projects and the volume of reviews grew. While I also had my own development responsibilities, specification coordination and reviews consumed more of my time, increasingly delaying my assigned projects
-- Since 2026, have gradually delegated project coordination to team members, including defining specifications, coordinating designs, and conducting reviews
-- Currently monitor each project's progress and challenges, answer questions about existing specifications, and provide design guidance. Also coordinate with stakeholders on behalf of team members when needed. While continuing this support, have begun to regain time for my own development work
+##### Sharing routine workflows through Claude Code Skills
 
-##### Introducing a Checklist to Prevent Gaps in Web Specifications and Designs
+I turned recurring design, implementation and review tasks and team knowledge into Skills that we maintain together in the repository. They support pull request reviews and automate the QA workflow from triage through root cause investigation, issue creation and completion reports. This reduced manual work and reliance on individual team members.
 
-- On many projects, iOS engineers, designers, and product managers discussed specifications and designs before web team members joined. Web requirements and designs were often still unresolved when the web team joined, preventing implementation from starting immediately
-- Discussed these difficulties with the CTO and proposed a checklist so web-specific considerations could be reviewed in advance, even when web team members were not involved from the beginning
-- Documented considerations in Notion, including behavior on reload and direct URL access, hover designs, and responses to changes in screen width. Proposed having AI reference this material to check for omissions during specification and design discussions, and obtained the CTO's agreement
-- Product managers and engineers involved early in projects began using the checklist for AI-assisted checks. Reload behavior was discussed in advance, and hover designs were increasingly prepared before web team members joined
+##### Updating hiring assessments for AI-assisted development
 
-##### Development Process Improvement with AI (2026–Present)
+I ran technical interviews and coding tests for senior candidates. I redesigned the exercise to allow AI assistance and assess how candidates clarify ambiguous requirements and turn them into specifications alongside their implementation skills.
 
-- Introduced Claude Code into day-to-day development and use it throughout the process, from preparing design and implementation plans based on requirements to implementation, testing, and code reviews
-- Documented procedures for recurring development tasks, such as generating API-related files in batches and reviewing PRs, as Claude Code Skills to support reuse and automation
-- Share Skills in the repository for use as a common team workflow. Team members contribute ideas and continually discuss and refine them
+##### Faster UI checks and pull request reviews with Storybook and Chromatic
 
-##### Frontend Engineer Hiring
+I introduced Storybook so reviewers could inspect components without navigating through the app. I then implemented a team member’s proposal to use Chromatic. Visual regression tests now flag unintended changes automatically, and reviewers can inspect deployed previews of each pull request, reducing review effort.
 
-- Responsible for improving and administering coding assessments and conducting technical interviews for senior frontend engineer hiring
-- Updated assessments in 2026 in response to the wider adoption of AI implementation assistance. The revised assessments evaluate candidates' ability to clarify ambiguous requirements and turn them into specifications, alongside implementation skills
+#### Redesign of the [corporate website](https://www.globee.io/)
 
-##### Component Development & Review Process Improvement
+- **Dates** Apr 2023 – Jun 2023 (3 months)
+- **Role** Frontend development and maintenance (team of 2)
+- **Scope** estimation, high-level design, detailed design, implementation, testing, release, operations and maintenance
+- **Technologies** TypeScript, Vue.js (v3), Vite, vite-ssg, HTML, Sass (SCSS), microCMS
 
-- Checking a specific component in the application required navigating through screens and recreating the necessary state
-- Proposed and introduced Storybook when I joined in March 2021, establishing an environment for checking component UIs and behavior individually without operating the entire application
-- Introduced Chromatic in 2025 based on a team member's proposal and established its workflow together with the team. Enabled detection of unintended UI changes through Visual Regression Testing and PR reviews using an online Storybook
+I designed and built the frontend for a complete redesign of the corporate website, including a new investor relations (IR) section ahead of the company’s June 2023 listing.
 
----
+**Responsibilities**
 
-#### Corporate Website Development
+- Estimated development effort.
+- Designed and built the frontend.
+- Implemented responsive layouts.
+- Designed and implemented UI animations.
+- Built news publishing with microCMS.
+- Integrated an external IR publishing system.
+- Handled the release.
+- Updated and maintained the site after launch.
 
-- **Period:** Mar 2023 – May 2023
-- **Role:** Implementation
+##### Responsive layouts and interaction details
 
-**Overview**
+I translated the designer’s layouts into responsive pages for desktop and mobile using CSS container queries. I added hover animations to navigation and buttons and ensured keyboard users could operate the controls.
 
-Built the [corporate website](https://www.globee.io/) from scratch with Nuxt in preparation for the company's IPO. Implemented responsive design for desktop and mobile based on designs from the design team. Balanced a trustworthy appearance befitting a publicly listed company with playful UI interactions.
+##### Enabling staff to publish news independently
 
-**Tech Stack:** TypeScript, Nuxt
+I introduced microCMS, a headless CMS, so nontechnical staff could add and update news.
 
----
+I also documented the process so staff could publish without engineering support.
 
-### aptpod, Inc. (Oct 2017 – Feb 2021)
+##### Integrating an external IR publishing system
 
-**Position:** Frontend Engineer
+I integrated the vendor’s HTML, CSS and JavaScript into the existing Vue application.
 
-**Overview**
+I built reusable components for the shared IR layout and a Vue composable to load external scripts.
 
-Responsible for web frontend development for the company's IoT and automotive products. Developed web applications with React / TypeScript, primarily customizing the company's products and building specific features to meet client requirements. The following are representative projects that can be disclosed publicly.
+### aptpod, Inc.
 
-#### Remote Vehicle Control System — Web Application Development
+#### Web app for automated construction site detection at a major city gas utility (proof of concept)
 
-- **Period:** Jan 2019 – Mar 2019
-- **Role:** Frontend Development
+- **Dates** Nov 2020 – Feb 2021 (4 months)
+- **Role** Frontend development (team of 4)
+- **Scope** estimation, UI/UX design, high-level design, detailed design, implementation, release
+- **Technologies** TypeScript, React, Redux, HTML, CSS, Material UI, Maps JavaScript API, webpack
 
-**Overview**
+A major city gas supplier used patrol cars to prevent damage to gas pipes from unreported construction, but patrols could cover only a limited area and time window.
 
-Developed a technical demonstration system to show that a client's heavy machinery could be controlled remotely from a smartphone. The system used a web application to control a portable RC car. For demonstrations at client sites, the UI needed to be intuitive and smooth to operate without instructions.
+I joined a proof of concept (PoC) that used AI to detect construction sites in images from cameras mounted on public buses to make patrols more efficient.
 
-**Challenges & Initiatives**
+I designed and implemented the web app that let staff review images and locations to identify unreported work.
 
-- Initially adopted Hammer.js for the joystick UI, but encountered issues with responsiveness and multi-touch support
-  - Built a custom joystick UI from scratch optimized for touch interaction, delivering intuitive controls
-- Collaborated with a designer on UX details, including flows that made it easy to recover from failed operations
-  - Delivered a UI that the client could operate without instructions
+**Responsibilities**
 
-**Tech Stack:** TypeScript, React, Redux, Storybook
+- **UI/UX design** — Defined screens and workflows from operational requirements, drew wireframes and refined the experience with a designer.
+- **System and detailed design** — Selected the frontend architecture and specified screen behavior, state management and integration with the Maps JavaScript API.
+- **Implementation and release** — Built the frontend with TypeScript, React, Redux and Material UI and deployed it to the test environment.
 
----
+##### Reviewing suspected construction sites in sequence
 
-#### Technical Validation & Development of an Offline Web Application for an In-Vehicle Device
+I designed a workflow that let staff assess AI detections online, extending the existing visual patrol process. I placed the photo, map and decision buttons on one screen. After each decision, the app automatically displayed the next candidate so staff could review sites with minimal input.
 
-- **Period:** Sep 2018 – Dec 2018
-- **Role:** Frontend Development (Design through Implementation)
+##### Maintaining UI quality on a short PoC schedule
 
-**Overview**
+With no designer assigned to the team, I led the work from screen design through implementation. The team had little experience using UI frameworks, so I selected and introduced one to establish consistent controls. I quickly turned wireframes into an interactive demo for the client, then incorporated feedback from a designer before the deadline.
 
-Responsible for technical validation and development of a product that allowed users to view data from the company's in-vehicle device on a smartphone, even without an internet connection.
+#### Remote vehicle control web app for a major industrial equipment manufacturer
 
-**Challenges & Initiatives**
+- **Dates** Jan 2019 – Mar 2019 (3 months)
+- **Role** Frontend development (team of 4)
+- **Scope** estimation, UI/UX design, high-level design, detailed design, implementation, testing, release
+- **Technologies** TypeScript, React, Redux, HTML, CSS, Storybook
 
-- Developed a prototype using the Web Bluetooth API to retrieve data from the in-vehicle device on a smartphone without an internet connection
-  - Researched specifications and implemented BLE data communication at a time when examples and information were scarce
-  - Testing with physical devices showed that meeting the product's stability requirements would be difficult, providing evidence to inform technology selection
-- Based on the findings, the team reconsidered the approach and switched to an architecture in which smartphones directly accessed a web application served by the in-vehicle device
-  - Designed and implemented the frontend, delivering a web UI for viewing device information without relying on an internet connection
+I helped build a system that sales representatives could use to demonstrate remote control technology during client meetings.
 
-**Tech Stack:** TypeScript, React, Redux, Storybook, Web Bluetooth API
+We developed a smartphone web app that controlled a radio-controlled car remotely so sales staff could easily run demonstrations at customer sites.
 
----
+The interface had to work without instructions and keep the demonstration running smoothly during a sales meeting.
 
-### ICS Inc. (Sep 2014 – Sep 2017)
+**Responsibilities**
 
-**Position:** Frontend Engineer / Technical Writer
+- **Estimation and scheduling** — Estimated frontend effort and balanced resources and priorities across concurrent projects.
+- **UI/UX design** — Mapped the demonstration workflow and refined the controller and error recovery steps with a designer.
+- **System and detailed design** — Designed the TypeScript, React and Redux architecture, used Storybook for component design and specified integration with the intdash data transmission platform.
+- **Implementation, testing and release** — Implemented the mobile frontend, ran integration tests with the actual car and released the production application.
 
-**Overview**
+##### Building a custom joystick
 
-Responsible for frontend development of campaign websites and web applications with extensive interactive features, primarily for client projects. In addition to JavaScript / HTML / CSS, developed content with Adobe Flash / ActionScript 3.0. Alongside development, wrote articles for the company's technical publication "ICS MEDIA" and authored a book.
+The original Hammer.js joystick had responsiveness and multitouch issues. I replaced it with a custom control that used trigonometry to calculate the angle between the center and the touch point and map it to 8 directions. I tracked only 1 touch to prevent accidental input, sent commands at regular intervals via intdash and stopped transmission when the user lifted their finger.
 
-#### Ongoing Development & Operations for the Social Game "パズ億"
+##### Designing for live sales demonstrations
 
-- **Period:** Sep 2014 – Sep 2017
-- **Role:** Development & Operations
+A designer and I worked through how to operate the controller and recover from mistakes during meetings. After delivery, the client reported that users could operate the system without instructions.
 
-**Overview**
+#### Terminal Config, a web app for configuring and monitoring in-vehicle devices
 
-Responsible for ongoing development and operations of "パズ億," a puzzle game built with Adobe AIR. In addition to implementing and updating features, created puzzle stages, supporting continued operations through both technology and content development.
+- **Dates** Sep 2018 – around Aug 2020 (approx. 24 months)
+- **Role** Frontend development (team of 6)
+- **Scope** feasibility testing, estimation, UI/UX design, high-level design, detailed design, implementation, testing, release, operations and maintenance
+- **Technologies** TypeScript, React, Redux, HTML, CSS, Storybook, Web Bluetooth API (feasibility testing only), webpack
 
-**Tech Stack:** ActionScript 3.0, Adobe AIR
+I helped develop Terminal Config, an in-house product for measurement engineers at automotive manufacturers and other companies, as well as technicians installing devices in vehicles.
 
----
+Users can check device health, data collection and transmission, and change settings without an internet connection.
 
-#### Technical Writing for ICS MEDIA
+I worked from the initial evaluation of communication options through frontend design and implementation to post-release improvements. We delivered in sprints with the product manager, designer and engineers across disciplines.
 
-- **Period:** Sep 2014 – Sep 2017
-- **Role:** Author
+**Responsibilities**
 
-**Overview**
+- **Feasibility and estimation** — Tested offline communication with the Web Bluetooth API and used the results to estimate frontend effort.
+- **Technology selection and UI/UX** — Selected frontend technologies and refined field workflows and layouts with the product manager and designer.
+- **System and detailed design** — Designed the TypeScript, React and Redux architecture and defined the API with embedded systems engineers.
+- **Implementation through maintenance** — Built the frontend, tested integration and behavior on real devices, handed release builds to embedded engineers and delivered improvements in subsequent sprints.
 
-Authored articles on interactive web experiences using JavaScript and IoT for the company's tech publication "ICS MEDIA."
+##### Evaluating offline communication options
 
-**Main Technical Areas:** JavaScript, HTML, CSS, Arduino
+I built a Web Bluetooth API prototype to retrieve data offline. With few examples available, I studied the specification and implemented Bluetooth Low Energy (BLE) communication. Hardware testing showed that we could not achieve the reliability the product required. Based on these findings, we switched to serving the app from the device itself over a direct Wi-Fi connection, eliminating external dependencies.
 
----
+##### Making device configuration accessible to field staff
 
-#### Book: "[センサーでなんでもできる おもしろまじめ電子工作](https://www.shuwasystem.co.jp/book/9784798046600.html)" (Fun & Serious Electronics with Sensors)
+Previously, embedded engineers had to access each device directly to configure it. We gradually expanded the web UI so non-engineers could handle these tasks. I reviewed settings and device behavior with embedded engineers to define the API and worked with the designer on presentation and interactions as I designed and built the frontend.
 
-- **Period:** Oct 2016 – Jun 2017
-- **Role:** Planning, Writing & Demo Creation
+##### Showing device status at a glance
 
-**Overview**
+I worked with a designer to visualize device health, data collection and transmission so field staff could tell whether the device was working. To complement the numbers, I designed and implemented an animation showing data flowing into storage so users could see collection progress at a glance.
 
-Authored an introductory book covering electronics fundamentals through IoT integration. The project was initiated by an editor who discovered my IoT articles on ICS MEDIA.
+#### Web application for driver safety training using vehicle telemetry
 
-**Results**
+- **Dates** Oct 2017 – Feb 2021 (41 months)
+- **Role** Frontend development (team of 6)
+- **Scope** estimation, high-level design, detailed design, implementation, testing, release, operations and maintenance
+- **Technologies** JavaScript, Backbone.js, jQuery, Lodash, HTML, CSS
 
-- 3rd printing, 3,600 copies in total
-- Translated and published in Taiwan and China
+I helped develop a system for driving schools that train professional drivers, including taxi and truck drivers.
+
+The system analyzes and visualizes in-vehicle data to help trainees recognize driving habits and areas for improvement. The web app registers trainees, issues QR codes, plots routes and vehicle inputs, and displays and prints training results.
+
+I took over the existing web app from the CTO when I joined and served as its sole frontend engineer throughout the project.
+
+**Responsibilities**
+
+- **Estimation** — Estimated all frontend work for new features and enhancements and planned the development schedule.
+- **System and detailed design** — Designed features and screens for a new cognitive distraction training module and worked with a designer on interactions, screen layouts and printed reports.
+- **Implementation and refactoring** — Extended and maintained the JavaScript codebase using Backbone.js, jQuery and Lodash. Separated responsibilities, consolidated shared logic and improved the development environment.
+- **Testing through maintenance** — Ran integration tests across systems with real vehicles at a driving school, released the application and handled ongoing operations and maintenance.
+
+##### Making the existing codebase easier to maintain and extend
+
+Duplicate logic, inconsistent conventions and a disorganized codebase made changes difficult. We lacked the capacity to replace the framework, so I kept Backbone.js and reorganized directories, separated responsibilities, extracted common logic, standardized coding conventions and reviewed the development setup. As I added features, I continued to propose and implement targeted refactoring. Smaller modules limited the impact of changes, and reusable logic and CSS made new features easier to add.
+
+##### Improving screen and print layouts
+
+I reorganized CSS across the app to prevent layouts from breaking when the viewport changed. For printed training results, I corrected misaligned charts, overflowing table text and uneven margins. Better use of the available page area made the reports easier to read.
+
+##### Testing the complete system in the field
+
+I joined engineers from each discipline at a driving school and drove a vehicle myself to test the in-vehicle device, Android app, server and web app together. We isolated problems with sensor readings and connectivity. When the API needed to change on site, I updated the frontend as we tested so we could complete verification.
+
+### ICS Inc.
+
+#### 逆転の書 (Gyakuten no Sho), a mobile game companion app
+
+- **Dates** around Jul 2016 – around May 2017 (approx. 11 months)
+- **Role** App development and maintenance (team of 3)
+- **Scope** estimation, high-level design, detailed design, implementation, testing, operations and maintenance
+- **Technologies** JavaScript, AngularJS, Ionic, Cordova, HTML, CSS
+
+I helped build an unofficial companion app for an Othello-based smartphone game.
+
+The app offered Othello practice, character search and profiles, deck simulations and event notifications.
+
+As a core developer, I built several features for the hybrid iOS and Android app using AngularJS and Ionic.
+
+**Responsibilities**
+
+- Estimated development effort.
+- Designed and implemented game companion features.
+- Built character search and filters.
+- Developed an Othello practice mode.
+- Implemented local notifications.
+- Tested on physical smartphones.
+- Added features and fixed bugs after release.
+
+##### Building the practice mode
+
+I adapted existing Othello game logic to match the target game’s board and built the UI for displaying the board and moving pieces.
+
+##### Searching and browsing character data
+
+The app fetched character data maintained in a spreadsheet and published as JSON on a server. I built search, filters and sorting by character stats, skills and other attributes.
+
+##### Implementing local notifications
+
+I used Cordova to notify players when events started or their stamina recovered.
+
+Because a browser could not reproduce native notifications, I tested the behavior and investigated issues on physical devices.
+
+#### Author of [センサーでなんでもできる おもしろまじめ電子工作](https://www.shuwasystem.co.jp/book/9784798046600.html)
+
+- **Dates** Oct 2016 – Jun 2017 (9 months)
+- **Role** Planning, writing and demos (2 people, author and editor, with additional reviews by colleagues)
+- **Scope** planning, structure, feasibility testing, demo development, writing, proofreading
+- **Technologies** JavaScript, HTML, CSS, Arduino, GitHub
+
+I wrote a beginner’s guide covering electronics fundamentals through internet-connected projects.
+
+Topics included controlling sensors with Arduino, sending and receiving data over the internet and visualizing data with JavaScript.
+
+I used familiar examples such as controlling a home air conditioner from a smartphone while away to show readers the possibilities and enjoyment of combining electronics with web technology.
+
+**Responsibilities**
+
+- Planned the book and outlined its chapters.
+- Selected projects and tested their feasibility.
+- Built electronics demos and sample programs.
+- Took instructional photographs and drew circuit diagrams.
+- Wrote the manuscript.
+- Reviewed page proofs.
+- Revised the manuscript after publication.
+
+##### From technical articles to a book
+
+An editor who read my IoT articles on our technical publication, ICS MEDIA, approached me directly about writing the book.
+
+##### Structuring projects for beginners
+
+With guidance from my editor, I chose the projects and developed the chapter structure.
+
+I started with beginner-friendly sensors and everyday applications that required no complex circuits.
+
+The first half covered simpler projects and the second half introduced more challenging ones. Each chapter contained a complete project, so readers could begin wherever their interests took them.
+
+##### Managing the manuscript on GitHub
+
+I wrote the manuscript in Markdown and tracked it on GitHub. Using version control as I would for software let me review edits and retrieve earlier drafts.
+
+##### Reprints and international editions
+
+By June 2017, the book had reached its 3rd printing, with 3,600 copies in total. Translated editions appeared in Taiwan and China.
 
 <img src="./images/book-ja.jpg" alt="Japanese edition" width="400">
 
 <img src="./images/book-tw.jpg" alt="Taiwanese edition" width="400">
 
-**Main Technical Areas:** JavaScript, Arduino
+#### Mobile lottery campaign website
 
----
+- **Dates** Oct 2014 – Dec 2014 (3 months)
+- **Role** Frontend development
+- **Scope** estimation, high-level design, detailed design, implementation, testing, release
+- **Technologies** JavaScript, HTML, CSS
 
-### CASE Inc. / Bunnyhop Inc. (now BH Inc.) (Sep 2012 – Aug 2014)
+I worked on a smartphone-only campaign site where characters from a TV commercial moved in response to scrolling to introduce the lottery.
 
-**Position:** Frontend Engineer
+I built the interactive frontend, connecting the end of the content to the beginning so visitors could scroll through it repeatedly.
 
-**Overview**
+**Responsibilities**
 
-Shifted from developing interactive content primarily with Adobe Flash to web frontend development centered on JavaScript / HTML / CSS. Alongside campaign website production, handled frontend development for BtoB projects, including business applications and surveillance camera systems.
+- **Estimation** — Estimated frontend effort and scheduled work based on the creative requirements and animation complexity.
+- **System and detailed design** — Designed a custom library for infinite scrolling and parallax and refined the animation and interactions with the director.
+- **Implementation** — Built the library and scroll-linked animations in JavaScript, HTML and CSS and tuned rendering performance for smartphones.
+- **Testing and release** — Verified rendering performance and behavior on multiple physical smartphones and deployed the site to production.
 
-Transferred from CASE Inc. to Bunnyhop Inc. in May 2014, continuing work with the same team.
+##### Building a parallax library for infinite scrolling
 
-**Tech Stack:** JavaScript, HTML, CSS
+I could not find a parallax library that supported infinite scrolling at the time, so I built one.
 
----
+I calculated the scroll position as a proportion of the full content length and used it to control the position and scale of characters and decorative elements through reusable logic.
 
-### SONICJAM Inc. (Oct 2010 – Aug 2012)
+I added space above and below the content and reset the scroll position at carefully chosen points to create a seamless loop in both directions.
 
-**Position:** Flash Developer
+##### Reducing rendering load on smartphones
 
-**Overview**
+Moving multiple elements in response to scrolling was expensive on smartphones at the time.
 
-Produced interactive content with Adobe Flash / ActionScript 3.0, primarily for corporate campaign websites.
+I used CSS transform and translate3d() for GPU acceleration. I scheduled position calculations with requestAnimationFrame() to align them with rendering instead of recalculating on every scroll event. I tested on multiple devices and iterated on performance.
 
-Built animations and interactions from static visual designs. Gained experience refining UI motion and usability through reviews from senior colleagues and supervisors.
+#### Technical writing for ICS MEDIA
 
-Joined as an intern in October 2010 and became a full-time employee in April 2011.
+- **Dates** Sep 2014 – Sep 2017 (37 months)
+- **Role** Article planning, writing and review (team of 8)
+- **Scope** planning, technical research and validation, demo development, writing, review, publication
+- **Technologies** JavaScript, HTML, CSS, Arduino
 
-**Tech Stack:** ActionScript 3.0, Adobe Flash
+I wrote for ICS MEDIA, the company’s technical publication, covering interactive experiences with JavaScript, emerging web technologies and IoT.
 
----
+I managed articles from concept to publication, drawing on personal interests, lessons from client work and topics the company wanted to share.
 
-## Technical Learning & Personal Projects
+**Responsibilities**
 
-### Personal Development (Apr 2026 – Present)
+- Selected topics and planned articles.
+- Researched and tested technologies.
+- Built code samples and interactive demos.
+- Wrote technical articles.
+- Revised articles after internal reviews.
+- Reviewed other contributors’ articles.
+- Published articles.
 
-**Position:** Frontend Engineer
+##### Demonstrating technologies through hands-on examples
 
-#### [PeakRM](https://github.com/umi-kappa/peak-rm) — Training Log & 1RM Visualization Web App
+When introducing a web technology, I built demos readers could interact with alongside explanations of how it worked and how to implement it.
 
-- **Period:** Apr 2026 – Present
-- **Role:** Planning, Design & Implementation
+I also checked resources such as Can I Use and documented browser support so readers could judge whether a technology was ready for production.
 
-**Overview**
+##### Engaging readers with different technical interests
 
-Independently developing a web app that combines training logs, progress visualization using estimated 1RM, and rest interval management. For my own training, I kept records on paper and used a separate app to time rest intervals. I started building the app to address this inconvenience. Responsible end to end for product planning, requirements definition, UX design, UI design, architecture, and implementation. Currently under development in preparation for release.
+For IoT articles, I chose examples and presentations that helped readers new to electronics and IoT discover what they could build with web technology and enjoy the process.
 
-**Challenges & Initiatives**
+I wrote both for a broad audience and for readers interested in specific technologies.
 
-##### Design & UI Consistency in AI-Assisted Development
+#### Ongoing development of the social puzzle game パズ億
 
-- Established a [specification](https://github.com/umi-kappa/peak-rm/blob/main/docs/spec.md), [coding conventions](https://github.com/umi-kappa/peak-rm/blob/main/docs/conventions.md), and [design documentation](https://github.com/umi-kappa/peak-rm/tree/main/docs/design). Manage UI guidelines and decision criteria in documentation instead of design tools such as Figma, creating a development environment that maintains consistency in design decisions, implementation practices, and UI during AI-assisted development
+- **Dates** Sep 2014 – around Jun 2016 (approx. 22 months)
+- **Role** App development and maintenance (team of 4)
+- **Scope** high-level design, detailed design, implementation, testing, operations and maintenance
+- **Technologies** ActionScript 3.0, Adobe AIR
 
-##### UI/UX Design for Use During Training
+I joined the development team for a live mobile puzzle game, パズ億.
 
-- Designed the necessary features and interaction flows based on situations in which I record workouts and manage rest intervals at the gym
-- Designed a UI that brings logging, progress checks, and rest interval timing into one app so users can operate it without confusion during the short breaks between sets
+I added features and maintained the iOS and Android apps built with Adobe AIR. I also created puzzle stages and tuned their difficulty.
 
-##### Local-First Architecture & Offline Support
+**Responsibilities**
 
-- Adopted an architecture that does not require a constant backend connection to limit development costs before release and support use in gyms with unreliable connectivity
-- Implemented a local-first PWA using IndexedDB (Dexie), enabling offline use without login
+- Proposed new puzzle mechanics and defined specifications.
+- Added and updated app features.
+- Extended the level editor.
+- Designed stages and balanced difficulty.
+- Tested gameplay on smartphones.
+- Diagnosed and fixed bugs.
+- Participated in client meetings.
 
-**Tech Stack:** TypeScript, Vue.js, Vite, IndexedDB (Dexie), PWA, Chart.js, Vitest, Storybook, Chromatic, GitHub Actions
+##### Designing and building puzzle mechanics
 
----
+We brainstormed mechanics as a team. I helped specify triggers and behavior for the selected ideas, then designed and implemented them.
+
+I also extended the level editor so designers could create stages using the new mechanics.
+
+##### Creating stages and balancing difficulty
+
+I built stages with the dedicated editor, imported the exported data into the game and adjusted the difficulty through playtesting.
+
+In the main progression, I designed stages that taught players how each newly unlocked mechanic worked and how to solve puzzles with it through play.
+
+For daily stages, I looked for solutions that required different strategies from previous puzzles to keep players interested.
+
+### CASE Inc. / Bunnyhop Inc. (now BH Inc.)
+
+#### Frontend development for campaign sites and B2B web applications
+
+- **Dates** Sep 2012 – Aug 2014 (24 months)
+- **Role** Frontend Engineer
+- **Scope** implementation
+- **Technologies** JavaScript, Backbone.js, HTML, CSS
+
+I moved from interactive work in Adobe Flash to web frontend development with JavaScript, HTML and CSS. Alongside campaign sites, I built frontends for B2B projects including business applications and surveillance camera systems.
+
+In May 2014, I transferred from CASE Inc. to Bunnyhop Inc. and continued working with the same team.
+
+### SONICJAM Inc.
+
+#### Interactive content production
+
+- **Dates** Oct 2010 – Aug 2012 (23 months)
+- **Role** Flash Developer
+- **Scope** implementation
+- **Technologies** ActionScript 3.0, Adobe Flash, Adobe AIR
+
+I built interactive content in Adobe Flash and ActionScript 3.0, primarily for corporate campaign sites. I turned static designs into animations and interactions and refined motion and controls through feedback from senior colleagues and managers.
+
+I joined as an intern in October 2010 and became a full-time employee after graduation in April 2011.
+
+## Personal Projects
+
+### [PeakRM](https://github.com/umi-kappa/peak-rm), a web app for workout logging and 1RM visualization
+
+- **Dates** Apr 2026 – Present
+- **Role** Planning, design and implementation
+- **Scope** planning, requirements definition, technology selection, high-level design, detailed design, UX design, UI design, architecture design, implementation, testing, release (currently in development)
+- **Technologies** TypeScript, Vue.js (v3), CSS, Vite, IndexedDB (Dexie), PWA, Chart.js, Vitest, Storybook, Chromatic, GitHub Actions
+
+I started PeakRM because I was logging workouts on paper and timing rest intervals in a separate app. It combines workout logs, progress charts based on estimated one-rep max (1RM) and interval timing. I handle planning, requirements, UX, UI design, architecture and implementation. Development is underway ahead of release.
+
+#### Keeping design and UI consistent during AI-assisted development
+
+I maintain a [specification](https://github.com/umi-kappa/peak-rm/blob/main/docs/spec.md), [coding conventions](https://github.com/umi-kappa/peak-rm/blob/main/docs/conventions.md) and [design documentation](https://github.com/umi-kappa/peak-rm/tree/main/docs/design). Keeping UI principles and decision criteria in writing, outside tools such as Figma, helps maintain consistent architecture, implementation and interfaces when working with AI.
+
+#### Designing for use between sets
+
+I based the features and workflows on my own experience logging workouts and timing rest periods at the gym. A single interface lets me record sets, check progress and time intervals during short breaks without having to figure out the next step.
+
+#### Local-first storage and offline access
+
+Connectivity can be unreliable at the gym, so the app works without a persistent backend connection. I used IndexedDB (Dexie) for local-first storage and built a PWA that works offline without login.
 
 ## Technical Writing
 
 ### Articles
 
-- [Custom Claude Code Skills I Use for Web Frontend Development](https://zenn.dev/umi_kappa/articles/fd63a0792d8fe3) (Zenn, 2026)
-- [Tips for "Invisible Animations" That Elevate User Experience](https://note.com/globee/n/n55c77911a184) (Globee note, 2021)
-- [Practical Tips for 360° Video Player Development](https://tech.aptpod.co.jp/entry/2020/03/27/120000) (aptpod Tech Blog)
-- [A Frontend Engineer's Design Review Checklist](https://tech.aptpod.co.jp/entry/2020/07/31/100000) (aptpod Tech Blog)
+- [Custom Claude Code Skills I Use for Web Frontend Development](https://zenn.dev/umi_kappa/articles/fd63a0792d8fe3)
+- [Taking the User Experience Up One Level with Subtle Animation](https://note.com/globee/n/n55c77911a184)
+- [Practical Tips for Building a 360° Video Player](https://tech.aptpod.co.jp/entry/2020/03/27/120000)
+- [A Frontend Engineer’s Design Checklist](https://tech.aptpod.co.jp/entry/2020/07/31/100000)
+
+### Where I Share My Work
+
+- [GitHub](https://github.com/umi-kappa)
+- [Zenn](https://zenn.dev/umi_kappa)
+- [Qiita](https://qiita.com/umi_kappa)
+
+## About Me
+
+### What I Value in Development
+
+#### Pursuing UIs That Need No Instructions
+
+Since my days working with Flash, I have cared about interfaces that let people focus on what they want to do. Even a single button should feel inviting and satisfying to press without a flashy animation to draw attention to it. I believe those small moments of ease add up to a UI that needs no instructions.
+
+As I implement a design or specification, I keep asking where users might get lost or struggle. When I spot a problem, I bring a proposed improvement to the product manager and designer. Together we keep refining the UI until people can use it without instructions.
+
+#### Try It First. If It Fails, Try Another Way
+
+When I’m evaluating a new technology or unsure whether an approach is feasible, I build a prototype and test it. Even a failed experiment tells me which path to rule out and frees me to try another. This is how I make decisions about feasibility and technology choices.
+
+I share what I have learned and how I reached my decisions within the team and through technical articles, hoping to help others facing the same uncertainties.
+
+#### Creating an Environment That Makes Development Easier for the Team
+
+I have worked across the development process, from clarifying requirements and creating and assigning tasks to reviews and verification before QA. As AI adoption increases the volume of development, I have been handing over responsibilities to team members, discussing specifications with them, and helping resolve obstacles to progress. Alongside my own development work, I value helping team members make their own decisions and move development forward.
+
+### What I Want to Work on Next
+
+#### Building What Users Truly Need and Continually Improving It
+
+I want to be involved from the stage of deciding what to build and why. By imagining how people will actually use a product, I want to make it easy and pleasant to use. After release, I want to keep improving it based on usage and feedback.
+
+#### Using AI to Make More Time for Product Work
+
+I want to use AI throughout requirements discussions, design, implementation, and reviews so engineers have more time to focus on products and users. Alongside individual use, I want to build ways for the team to use AI effectively.
+
+#### Extending My Frontend Expertise into Other Areas the Product Needs
+
+With frontend development as my core area of expertise, I want to actively contribute to other areas needed to build the product, including backend development and management. While staying hands-on in development, I also want to help solve technical challenges and create an environment that makes development easier for the team.
 
 ---
 
-*Last updated: October 31, 2026*
+*Last updated: December 12, 2026*
